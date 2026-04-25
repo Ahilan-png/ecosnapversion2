@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoTracker | Sustainable Future</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg-gradient: linear-gradient(135deg,#0f2027,#2c7bbf,#00b894);
+    --text-color: white;
+    --card-bg: rgba(255,255,255,0.1);
+    --nav-bg: rgba(0,0,0,0.2);
+    --button-bg: #00ffae;
+}
+
+body.light{
+    --bg-gradient: linear-gradient(135deg,#e0f7fa,#b2ebf2,#81d4fa);
+    --text-color: #003344;
+    --card-bg: rgba(255,255,255,0.7);
+    --nav-bg: rgba(255,255,255,0.6);
+    --button-bg: #009688;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    transition:0.4s;
+}
+
+body{
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    overflow-x:hidden;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    position:fixed;
+    width:100%;
+    background:var(--nav-bg);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav h2{
+    font-weight:700;
+}
+
+nav a{
+    color:var(--text-color);
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.toggle{
+    cursor:pointer;
+    padding:8px 15px;
+    border-radius:20px;
+    background:var(--button-bg);
+    color:black;
+    font-size:14px;
+}
+
+/* Hero */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    max-width:700px;
+}
+
+.btn{
+    margin-top:35px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:var(--button-bg);
+    color:black;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 20px var(--button-bg);
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Features */
+.features{
+    padding:80px 10%;
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.card{
+    background:var(--card-bg);
+    padding:30px;
+    border-radius:20px;
+    width:280px;
+    text-align:center;
+    backdrop-filter:blur(15px);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* Essay */
+.essay{
+    padding:80px 10%;
+    text-align:center;
+}
+
+.essay-content{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    text-align:justify;
+    font-size:18px;
+}
+
+/* Footer */
+footer{
+    padding:30px;
+    text-align:center;
+    background:var(--nav-bg);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🌱 EcoTracker</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#essay">About</a>
+        <span class="toggle" onclick="toggleMode()">🌙 Toggle Mode</span>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Building a Greener Tomorrow</h1>
+    <p>Track your resource usage, reduce your carbon footprint, and become a responsible global citizen.</p>
+    <button class="btn" onclick="openApp()">Launch Web App</button>
+</section>
+
+<section class="features" id="features">
+    <div class="card">
+        <h3>💧 Water Monitoring</h3>
+        <p>Track daily water consumption and promote conservation habits.</p>
+    </div>
+
+    <div class="card">
+        <h3>⚡ Energy Tracking</h3>
+        <p>Measure electricity usage and understand carbon impact.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌍 Sustainability Goals</h3>
+        <p>Set eco-challenges and build sustainable habits.</p>
+    </div>
+</section>
+
+<section class="essay" id="essay">
+    <h2>Conservation of Natural Resources</h2>
+    <div class="essay-content">
+        Natural resources are fundamental to economic development and ecological balance. 
+        However, rapid industrialization and population growth have resulted in environmental degradation. 
+        Conservation involves sustainable management, renewable energy adoption, recycling, and responsible consumption. 
+        Protecting resources today ensures environmental stability and a sustainable future for generations to come.
+    </div>
+</section>
+
+<footer>
+    © 2026 EcoTracker | Created by Brainstorm Brigade: VIII C
+</footer>
+
+<script>
+function openApp(){
+    window.open("https://eco-sense-mate.lovable.app","_blank");
+}
+
+function toggleMode(){
+    document.body.classList.toggle("light");
+    localStorage.setItem("mode",
+        document.body.classList.contains("light") ? "light" : "dark"
+    );
+}
+
+if(localStorage.getItem("mode") === "light"){
+    document.body.classList.add("light");
+}
+</script>
+
+</body>
+</html>
